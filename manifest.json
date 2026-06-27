@@ -1,0 +1,52 @@
+{
+  "display_information": {
+    "name": "Onboarding Buddy",
+    "description": "Your AI teammate that answers onboarding questions from real workspace history, with citations.",
+    "background_color": "#4a154b",
+    "long_description": "Onboarding Buddy helps new and existing teammates get unblocked fast. Ask it 'how do we deploy to prod?', 'who owns billing?', or 'what was decided about the pricing change?' — it securely searches the channels and files you already have access to (via Slack's Real-Time Search API), reasons over the results with Claude, and streams back a clear answer with permalink citations so you can verify the source. It never stores your Slack data. Built for the Slack Agent for Good track: democratizing tribal knowledge to shorten ramp time for new hires, interns, and anyone joining a new team."
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Onboarding Buddy",
+      "always_online": true
+    },
+    "assistant_view": {
+      "assistant_description": "Ask me how things work here. I search your workspace and cite my sources.",
+      "suggested_prompts": [
+        { "title": "How do we deploy to prod?", "message": "How do we deploy to production?" },
+        { "title": "Who owns this area?", "message": "Who owns billing and how do I reach them?" },
+        { "title": "Catch me up", "message": "What was recently decided about our roadmap?" }
+      ]
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "assistant:write",
+        "chat:write",
+        "im:history",
+        "channels:history",
+        "groups:history",
+        "mpim:history",
+        "search:read.public",
+        "search:read.files",
+        "search:read.users"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "assistant_thread_started",
+        "assistant_thread_context_changed",
+        "message.im"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}

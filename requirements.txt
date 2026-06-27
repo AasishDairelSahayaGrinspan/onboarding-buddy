@@ -1,0 +1,4 @@
+slack-bolt>=1.21.2
+slack-sdk>=3.33.4
+anthropic>=0.40.0
+python-dotenv>=1.0.1
